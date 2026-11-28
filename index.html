@@ -74,13 +74,12 @@
     .photo-share,.photo-del{background:none;border:0;font-size:1.2rem;cursor:pointer;padding:0 5px}
     .photo-share{color:var(--ac)}
     .photo-del{color:var(--hot)}
-    .hint-inline{color:var(--mut);font-size:.75rem;margin-top:2px;font-weight:400}
     .log-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
     .log-actions .tool-btn{margin-top:0}
     .spec-preview{grid-column:1/-1;white-space:pre-wrap;padding:12px;background:var(--acs);border-radius:6px;border-left:4px solid var(--ac);font-size:.92rem}
     .passport-preview{grid-column:1/-1;padding:12px;background:var(--acs);border-radius:6px;border-left:4px solid var(--ac);line-height:1.8;font-size:.92rem}
     .passport-preview b{color:var(--ink)}
-     details{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;background:var(--bg)}
+    details{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;background:var(--bg)}
     summary{cursor:pointer;font-weight:700}
     details p,details ul{margin:8px 0 0;font-size:.9rem;color:var(--ink)}
     details ul{padding-left:20px}
@@ -133,159 +132,7 @@
     <span id="lg_s" role="status" aria-live="polite"></span>
   </div>
 
-  <section id="t0" class="tool"><button class="back-btn">← Назад</button><h2>Воздухообмен</h2><p class="hint">Расход по кратности и по числу людей.</p>
-    <div class="grid">
-      <label>Площадь, м²<input id="a_s" type="number" value="20" min="0" inputmode="decimal"></label>
-      <label>Высота, м<input id="a_h" type="number" value="3" step="0.1" min="0" inputmode="decimal"></label>
-      <label>Тип помещения<select id="a_k"></select></label>
-      <label>Людей, чел.<input id="a_n" type="number" value="2" min="0" inputmode="numeric"></label>
-      <label>Норма на человека<select id="a_p"><option value="20">20 м³/ч</option><option value="30">30 м³/ч</option><option value="40">40 м³/ч</option><option value="60" selected>60 м³/ч</option></select></label>
-    </div>
-    <div class="res" id="a_r"></div></section>
-
-  <section id="t1" class="tool"><button class="back-btn">← Назад</button><h2>Подбор сечения</h2><p class="hint">Подбор воздуховодов по скорости.</p>
-    <div class="grid">
-      <label>Расход, м³/ч<input id="d_l" type="number" value="500" min="0" inputmode="decimal"></label>
-      <label>Скорость, м/с<input id="d_v" type="number" value="5" step="0.5" min="0.1" inputmode="decimal"></label>
-      <label>Диаметр круглого, мм<input id="d_d" type="number" value="160" min="50" inputmode="numeric"></label>
-      <label>Ширина прямоуг., мм<input id="d_w" type="number" value="300" min="50" inputmode="numeric"></label>
-      <label>Высота прямоуг., мм<input id="d_h" type="number" value="150" min="50" inputmode="numeric"></label>
-      <label>Длина участка, м<input id="d_n" type="number" value="10" min="0" step="0.5" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="d_r"></div></section>
-
-  <section id="t2" class="tool"><button class="back-btn">← Назад</button><h2>Холод</h2><p class="hint">Прикидка теплопритоков.</p>
-    <div class="grid">
-      <label>Площадь, м²<input id="c_s" type="number" value="20" min="0" inputmode="decimal"></label>
-      <label>Высота, м<input id="c_h" type="number" value="3" step="0.1" min="0" inputmode="decimal"></label>
-      <label>Солнце<select id="c_q"><option value="30">Север / тень</option><option value="35" selected>Обычная</option><option value="40">Солнечная сторона</option></select></label>
-      <label>Людей, чел.<input id="c_n" type="number" value="2" min="0" inputmode="numeric"></label>
-      <label>Техника, Вт<input id="c_e" type="number" value="400" min="0" inputmode="numeric"></label>
-      <label>Запас, %<input id="c_r" type="number" value="10" min="0" inputmode="numeric"></label>
-    </div>
-    <div class="res" id="c_r2"></div></section>
-
-  <section id="t3" class="tool"><button class="back-btn">← Назад</button><h2>Нагрев воздуха</h2><p class="hint">Мощность калорифера.</p>
-    <div class="grid">
-      <label>Расход, м³/ч<input id="h_l" type="number" value="1000" min="0" inputmode="decimal"></label>
-      <label>t наружная, °C<input id="h_t1" type="number" value="-26" inputmode="decimal"></label>
-      <label>t приточная, °C<input id="h_t2" type="number" value="18" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="h_r"></div></section>
-
-  <section id="t4" class="tool"><button class="back-btn">← Назад</button><h2>Зонт местного отсоса</h2><p class="hint">Расход воздуха для зонта.</p>
-    <div class="grid">
-      <label>Длина источника, мм<input id="z_a" type="number" value="1000" min="0" inputmode="numeric"></label>
-      <label>Ширина источника, мм<input id="z_b" type="number" value="700" min="0" inputmode="numeric"></label>
-      <label>Высота зонта, мм<input id="z_h" type="number" value="700" min="0" inputmode="numeric"></label>
-      <label>Вылет зонта, мм<input id="z_e" type="number" value="150" min="0" inputmode="numeric"></label>
-      <label>Расположение<select id="z_t"><option value="4">Островной</option><option value="3" selected>Пристенный</option><option value="2">Угловой</option></select></label>
-      <label>Скорость захвата<select id="z_v"><option value="0.15">0,15 м/с</option><option value="0.25" selected>0,25 м/с</option><option value="0.35">0,35 м/с</option><option value="0.5">0,5 м/с</option></select></label>
-      <label>Запас, %<input id="z_r" type="number" value="10" min="0" inputmode="numeric"></label>
-      <label>Скорость в патрубке, м/с<input id="z_s" type="number" value="7" step="0.5" min="1" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="z_res"></div></section>
-
-  <section id="t5" class="tool"><button class="back-btn">← Назад</button><h2>Бассейн и ПВУ</h2><p class="hint">Расчёт влаговыделений и ПВУ.</p>
-    <div class="grid">
-      <label>Длина зеркала, м<input id="b_a" type="number" value="10" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Ширина зеркала, м<input id="b_b" type="number" value="5" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Площадь помещения, м²<input id="b_room" type="number" value="60" min="0" step="1" inputmode="decimal"></label>
-      <label>Высота потолка, м<input id="b_hc" type="number" value="3" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Мин. кратность, 1/ч<input id="b_kmin" type="number" value="3" min="0" step="0.5" inputmode="decimal"></label>
-      <label>t воды, °C<input id="b_tw" type="number" value="28" step="0.5" inputmode="decimal"></label>
-      <label>t воздуха, °C<input id="b_t" type="number" value="30" step="0.5" inputmode="decimal"></label>
-      <label>Влажность, %<input id="b_rh" type="number" value="60" min="10" max="95" inputmode="numeric"></label>
-      <label>Скорость над водой, м/с<input id="b_v" type="number" value="0.15" step="0.05" min="0" inputmode="decimal"></label>
-      <label>Купающихся, чел.<input id="b_n" type="number" value="5" min="0" inputmode="numeric"></label>
-      <label>t наружная, °C<input id="b_t1" type="number" value="-26" inputmode="decimal"></label>
-      <label>Влажность наружная, %<input id="b_rh1" type="number" value="85" min="10" max="100" inputmode="numeric"></label>
-      <label>t приточного, °C<input id="b_tsup" type="number" value="32" step="0.5" inputmode="decimal"></label>
-      <label>КПД рекуп., %<input id="b_eff" type="number" value="50" min="0" max="95" inputmode="numeric"></label>
-      <label>Запас, %<input id="b_r" type="number" value="10" min="0" inputmode="numeric"></label>
-    </div>
-    <div class="res" id="b_res"></div></section>
-
-  <section id="t6" class="tool"><button class="back-btn">← Назад</button><h2>Аэродинамика</h2><p class="hint">Потери давления в воздуховоде.</p>
-    <div class="grid">
-      <label>Расход воздуха, м³/ч<input id="e_l" type="number" value="500" min="0" inputmode="decimal"></label>
-      <label>Форма<select id="e_shape"><option value="round">Круглый</option><option value="rect">Прямоугольный</option></select></label>
-      <label id="lbl_e_d">Диаметр, мм<input id="e_d" type="number" value="160" min="50" inputmode="numeric"></label>
-      <label id="lbl_e_w" style="display:none">Ширина, мм<input id="e_w" type="number" value="500" min="50" inputmode="numeric"></label>
-      <label id="lbl_e_h" style="display:none">Высота, мм<input id="e_h" type="number" value="300" min="50" inputmode="numeric"></label>
-      <label>Длина, м<input id="e_len" type="number" value="20" min="0" step="0.5" inputmode="decimal"></label>
-      <label>Шероховатость<select id="e_k"><option value="0.01">ПВХ</option><option value="0.1" selected>Сталь</option><option value="0.3">Оцинковка</option><option value="1.0">Гибкий</option><option value="3.0">Кирпич</option></select></label>
-      <label>Сумма КМС<input id="e_zeta" type="number" value="1.5" min="0" step="0.1" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="e_res"></div></section>
-
-  <section id="t9" class="tool"><button class="back-btn">← Назад</button><h2>Фанкойлы</h2><p class="hint">Расход воды по нагрузке, расход воздуха по типоразмеру.</p>
-    <div class="grid">
-      <label>Типоразмер<select id="fc_size">
-        <option value="2.5">2,5 кВт</option><option value="3.5">3,5 кВт</option><option value="5" selected>5 кВт</option><option value="7">7 кВт</option><option value="10">10 кВт</option><option value="14">14 кВт</option>
-      </select></label>
-      <label>Нагрузка, кВт<input id="fc_q" type="number" value="5" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Расход воздуха, м³/ч<input id="fc_airflow" type="number" value="700" min="0" step="50" inputmode="numeric"></label>
-      <label>t воды подача, °C<input id="fc_tws" type="number" value="7" step="0.5" inputmode="decimal"></label>
-      <label>t воды обратка, °C<input id="fc_twr" type="number" value="12" step="0.5" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="fc_res"></div></section>
-
-  <section id="t10" class="tool"><button class="back-btn">← Назад</button><h2>Электрика</h2><p class="hint">Ток, автомат, кабель.</p>
-    <div class="grid">
-      <label>Мощность, кВт<input id="el_p" type="number" value="3.5" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Сеть<select id="el_ph"><option value="1">1 фаза (220 В)</option><option value="3">3 фазы (380 В)</option></select></label>
-      <label>cosφ<input id="el_cos" type="number" value="0.9" min="0.1" max="1" step="0.05" inputmode="decimal"></label>
-      <label>Материал<select id="el_mat"><option value="cu">Медь</option><option value="al">Алюминий</option></select></label>
-      <label>Длина, м<input id="el_l" type="number" value="20" min="0" inputmode="numeric"></label>
-    </div>
-    <div class="res" id="el_res"></div></section>
-
-  <section id="t11" class="tool"><button class="back-btn">← Назад</button><h2>Воздухораспределители</h2><p class="hint">Подбор решёток.</p>
-    <div class="grid">
-      <label>Расход, м³/ч<input id="vd_l" type="number" value="500" min="0" inputmode="decimal"></label>
-      <label>Ширина, мм<input id="vd_w" type="number" value="800" min="50" inputmode="numeric"></label>
-      <label>Высота, мм<input id="vd_h" type="number" value="80" min="50" inputmode="numeric"></label>
-      <label>Живое сечение, %<input id="vd_k" type="number" value="70" min="10" max="100" inputmode="numeric"></label>
-      <label>КМС<input id="vd_zeta" type="number" value="1.5" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Типовое значение КМС<select id="vd_zeta_preset">
-        <option value="">— выберите —</option>
-        <option value="1.0">Решётка прямые жалюзи — 1,0</option>
-        <option value="1.5">Решётка наклонные — 1,5</option>
-        <option value="2.0">Регулируемые — 2,0</option>
-        <option value="2.5">Плафонный диффузор — 2,5</option>
-        <option value="3.0">Вихревой диффузор — 3,0</option>
-        <option value="0.5">Перфорированная панель — 0,5</option>
-      </select></label>
-    </div>
-    <div class="res" id="vd_res"></div></section>
-
-  <section id="t12" class="tool"><button class="back-btn">← Назад</button><h2>Шумоглушители</h2><p class="hint">Требуемое затухание.</p>
-    <div class="grid">
-      <label>Шум вентилятора, дБ(А)<input id="sl_l1" type="number" value="75" inputmode="decimal"></label>
-      <label>Требуемый шум, дБ(А)<input id="sl_l2" type="number" value="45" inputmode="decimal"></label>
-      <label>Затухание в сети, дБ<input id="sl_att" type="number" value="10" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="sl_res"></div></section>
-
-  <section id="t13" class="tool"><button class="back-btn">← Назад</button><h2>Фильтры</h2><p class="hint">Площадь фильтрации.</p>
-    <div class="grid">
-      <label>Расход, м³/ч<input id="fl_l" type="number" value="1000" min="0" inputmode="decimal"></label>
-      <label>Класс<select id="fl_c"><option value="2.5">G3</option><option value="2.0">G4</option><option value="1.5">F5-F7</option><option value="1.0">F8-F9</option><option value="0.5">H11-H13</option></select></label>
-      <label>Сопротивление, Па<input id="fl_dp" type="number" value="250" min="0" inputmode="numeric"></label>
-    </div>
-    <div class="res" id="fl_res"></div></section>
-
-  <section id="t14" class="tool"><button class="back-btn">← Назад</button><h2>Водяные калориферы</h2><p class="hint">Расход воды и воздуха.</p>
-    <div class="grid">
-      <label>Мощность, кВт<input id="wc_q" type="number" value="20" min="0" step="0.1" inputmode="decimal"></label>
-      <label>t воздуха вход, °C<input id="wc_tin" type="number" value="-10" inputmode="decimal"></label>
-      <label>t воздуха выход, °C<input id="wc_tout" type="number" value="20" inputmode="decimal"></label>
-      <label>t воды подача, °C<input id="wc_tws" type="number" value="90" inputmode="decimal"></label>
-      <label>t воды обратка, °C<input id="wc_twr" type="number" value="70" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="wc_res"></div></section>
-
+  <!-- РАЗДЕЛЫ КАТЕГОРИИ «ОБЪЕКТ» (ОТСОРТИРОВАНЫ ПО АЛФАВИТУ) -->
   <section id="t28" class="tool"><button class="back-btn">← Назад</button><h2>Паспорт объекта</h2><p class="hint">Краткая характеристика объекта.</p>
     <div class="grid">
       <label>Название / адрес<input id="po_name" type="text"></label>
@@ -315,6 +162,33 @@
     <p class="note">Сохраняется автоматически.</p>
     <div class="log-actions" style="justify-content: space-between;">
       <button class="tool-btn sec" type="button" data-open="t29">📄 Спецификация</button>
+      <button class="tool-btn sec" type="button" data-open="t19">📷</button>
+    </div>
+  </section>
+
+  <section id="t16" class="tool"><button class="back-btn">← Назад</button><h2>Смета</h2><p class="hint">Материалы (по спецификации) и работы.</p>
+    <div class="gh" style="margin-top:0;">Материалы по спецификации</div>
+    <p class="hint" style="margin:0 0 8px;">Позиции и количество подтягиваются из «Спецификации». Цены можно править — они сохраняются.</p>
+    <div class="tw">
+      <table id="sm_spec_table">
+        <thead><tr><th>№</th><th>Наименование</th><th>Кол-во</th><th>Ед.</th><th>Цена, руб</th><th>Сумма, руб</th></tr></thead>
+        <tbody id="sm_spec_body"><tr><td colspan="6" class="empty">Заполните спецификацию — позиции появятся здесь.</td></tr></tbody>
+        <tfoot><tr><th colspan="5" style="text-align:right;">Итого материалы</th><th id="sm_mat_total">0</th></tr></tfoot>
+      </table>
+    </div>
+    <div class="gh">Работы и расходники</div>
+    <div class="grid">
+      <label>Крепёж/расходники, % от материалов<input id="sm_hw" type="number" value="5" min="0" inputmode="numeric"></label>
+      <label>Монтаж (без оклейки), % от материалов<input id="sm_work" type="number" value="25" min="0" inputmode="numeric"></label>
+      <label>Оклейка изоляцией, руб/м²<input id="sm_ins_price" type="number" value="300" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="res" id="sm_res"></div>
+    <div class="log-actions">
+      <button class="tool-btn" id="sm_copy" type="button">📋 Скопировать смету</button>
+      <button class="tool-btn" id="sm_share" type="button">📤 Поделиться</button>
+      <button class="tool-btn sec" id="sm_download" type="button">💾 Скачать TXT</button>
+    </div>
+    <div class="log-actions" style="justify-content:flex-end;">
       <button class="tool-btn sec" type="button" data-open="t19">📷</button>
     </div>
   </section>
@@ -366,42 +240,103 @@
     </div>
   </section>
 
-  <section id="t16" class="tool"><button class="back-btn">← Назад</button><h2>Смета</h2><p class="hint">Материалы (по спецификации) и работы.</p>
-    <div class="gh" style="margin-top:0;">Материалы по спецификации</div>
-    <p class="hint" style="margin:0 0 8px;">Позиции и количество подтягиваются из «Спецификации». Цены можно править — они сохраняются.</p>
-    <div class="tw">
-      <table id="sm_spec_table">
-        <thead><tr><th>№</th><th>Наименование</th><th>Кол-во</th><th>Ед.</th><th>Цена, руб</th><th>Сумма, руб</th></tr></thead>
-        <tbody id="sm_spec_body"><tr><td colspan="6" class="empty">Заполните спецификацию — позиции появятся здесь.</td></tr></tbody>
-        <tfoot><tr><th colspan="5" style="text-align:right;">Итого материалы</th><th id="sm_mat_total">0</th></tr></tfoot>
-      </table>
-    </div>
-    <div class="gh">Работы и расходники</div>
+  <!-- РАЗДЕЛЫ РАСЧЁТОВ (ВЕНТИЛЯЦИЯ, ТЕПЛО/ХОЛОД, ЭЛЕКТРИКА, ВОДОСНАБЖЕНИЕ) -->
+  <section id="t6" class="tool"><button class="back-btn">← Назад</button><h2>Аэродинамика</h2><p class="hint">Потери давления в воздуховоде.</p>
     <div class="grid">
-      <label>Крепёж/расходники, % от материалов<input id="sm_hw" type="number" value="5" min="0" inputmode="numeric"></label>
-      <label>Монтаж (без оклейки), % от материалов<input id="sm_work" type="number" value="25" min="0" inputmode="numeric"></label>
-      <label>Оклейка изоляцией, руб/м²<input id="sm_ins_price" type="number" value="300" min="0" inputmode="numeric"></label>
+      <label>Расход воздуха, м³/ч<input id="e_l" type="number" value="500" min="0" inputmode="decimal"></label>
+      <label>Форма<select id="e_shape"><option value="round">Круглый</option><option value="rect">Прямоугольный</option></select></label>
+      <label id="lbl_e_d">Диаметр, мм<input id="e_d" type="number" value="160" min="50" inputmode="numeric"></label>
+      <label id="lbl_e_w" style="display:none">Ширина, мм<input id="e_w" type="number" value="500" min="50" inputmode="numeric"></label>
+      <label id="lbl_e_h" style="display:none">Высота, мм<input id="e_h" type="number" value="300" min="50" inputmode="numeric"></label>
+      <label>Длина, м<input id="e_len" type="number" value="20" min="0" step="0.5" inputmode="decimal"></label>
+      <label>Шероховатость<select id="e_k"><option value="0.01">ПВХ</option><option value="0.1" selected>Сталь</option><option value="0.3">Оцинковка</option><option value="1.0">Гибкий</option><option value="3.0">Кирпич</option></select></label>
+      <label>Сумма КМС<input id="e_zeta" type="number" value="1.5" min="0" step="0.1" inputmode="decimal"></label>
     </div>
-    <div class="res" id="sm_res"></div>
-    <div class="log-actions">
-      <button class="tool-btn" id="sm_copy" type="button">📋 Скопировать смету</button>
-      <button class="tool-btn" id="sm_share" type="button">📤 Поделиться</button>
-      <button class="tool-btn sec" id="sm_download" type="button">💾 Скачать TXT</button>
-    </div>
-    <div class="log-actions" style="justify-content:flex-end;">
-      <button class="tool-btn sec" type="button" data-open="t19">📷</button>
-    </div>
-  </section>
+    <div class="res" id="e_res"></div></section>
 
-  <section id="t30" class="tool"><button class="back-btn">← Назад</button><h2>Трасса кондиционера</h2><p class="hint">Проверка длины трассы и перепада высот.</p>
+  <section id="t5" class="tool"><button class="back-btn">← Назад</button><h2>Бассейн и ПВУ</h2><p class="hint">Расчёт влаговыделений и ПВУ.</p>
     <div class="grid">
-      <label>Мощность, кВт<input id="tr_pwr" type="number" value="3.5" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Длина трассы, м<input id="tr_len" type="number" value="5" min="0" step="0.5" inputmode="decimal"></label>
-      <label>Перепад высот, м<input id="tr_h" type="number" value="0" step="0.5" inputmode="decimal"></label>
-      <label>Поворотов, шт<input id="tr_turns" type="number" value="2" min="0" inputmode="numeric"></label>
+      <label>Длина зеркала, м<input id="b_a" type="number" value="10" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Ширина зеркала, м<input id="b_b" type="number" value="5" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Площадь помещения, м²<input id="b_room" type="number" value="60" min="0" step="1" inputmode="decimal"></label>
+      <label>Высота потолка, м<input id="b_hc" type="number" value="3" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Мин. кратность, 1/ч<input id="b_kmin" type="number" value="3" min="0" step="0.5" inputmode="decimal"></label>
+      <label>t воды, °C<input id="b_tw" type="number" value="28" step="0.5" inputmode="decimal"></label>
+      <label>t воздуха, °C<input id="b_t" type="number" value="30" step="0.5" inputmode="decimal"></label>
+      <label>Влажность, %<input id="b_rh" type="number" value="60" min="10" max="95" inputmode="numeric"></label>
+      <label>Скорость над водой, м/с<input id="b_v" type="number" value="0.15" step="0.05" min="0" inputmode="decimal"></label>
+      <label>Купающихся, чел.<input id="b_n" type="number" value="5" min="0" inputmode="numeric"></label>
+      <label>t наружная, °C<input id="b_t1" type="number" value="-26" inputmode="decimal"></label>
+      <label>Влажность наружная, %<input id="b_rh1" type="number" value="85" min="10" max="100" inputmode="numeric"></label>
+      <label>t приточного, °C<input id="b_tsup" type="number" value="32" step="0.5" inputmode="decimal"></label>
+      <label>КПД рекуп., %<input id="b_eff" type="number" value="50" min="0" max="95" inputmode="numeric"></label>
+      <label>Запас, %<input id="b_r" type="number" value="10" min="0" inputmode="numeric"></label>
     </div>
-    <div class="res" id="tr_res"></div>
-    <p class="note">Ориентиры: без дозаправки 5 м (до 3,5 кВт), 7 м (5–7 кВт), 10 м (10+ кВт). Перепад: внутр. выше до 5 м, наружн. выше до 15 м. Дозаправка ~20 г/м.</p></section>
+    <div class="res" id="b_res"></div></section>
+
+  <section id="t0" class="tool"><button class="back-btn">← Назад</button><h2>Воздухообмен</h2><p class="hint">Расход по кратности и по числу людей.</p>
+    <div class="grid">
+      <label>Площадь, м²<input id="a_s" type="number" value="20" min="0" inputmode="decimal"></label>
+      <label>Высота, м<input id="a_h" type="number" value="3" step="0.1" min="0" inputmode="decimal"></label>
+      <label>Тип помещения<select id="a_k"></select></label>
+      <label>Людей, чел.<input id="a_n" type="number" value="2" min="0" inputmode="numeric"></label>
+      <label>Норма на человека<select id="a_p"><option value="20">20 м³/ч</option><option value="30">30 м³/ч</option><option value="40">40 м³/ч</option><option value="60" selected>60 м³/ч</option></select></label>
+    </div>
+    <div class="res" id="a_r"></div></section>
+
+  <section id="t11" class="tool"><button class="back-btn">← Назад</button><h2>Воздухораспределители</h2><p class="hint">Подбор решёток.</p>
+    <div class="grid">
+      <label>Расход, м³/ч<input id="vd_l" type="number" value="500" min="0" inputmode="decimal"></label>
+      <label>Ширина, мм<input id="vd_w" type="number" value="800" min="50" inputmode="numeric"></label>
+      <label>Высота, мм<input id="vd_h" type="number" value="80" min="50" inputmode="numeric"></label>
+      <label>Живое сечение, %<input id="vd_k" type="number" value="70" min="10" max="100" inputmode="numeric"></label>
+      <label>КМС<input id="vd_zeta" type="number" value="1.5" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Типовое значение КМС<select id="vd_zeta_preset">
+        <option value="">— выберите —</option>
+        <option value="1.0">Решётка прямые жалюзи — 1,0</option>
+        <option value="1.5">Решётка наклонные — 1,5</option>
+        <option value="2.0">Регулируемые — 2,0</option>
+        <option value="2.5">Плафонный диффузор — 2,5</option>
+        <option value="3.0">Вихревой диффузор — 3,0</option>
+        <option value="0.5">Перфорированная панель — 0,5</option>
+      </select></label>
+    </div>
+    <div class="res" id="vd_res"></div></section>
+
+  <section id="t14" class="tool"><button class="back-btn">← Назад</button><h2>Водяные калориферы</h2><p class="hint">Расход воды и воздуха.</p>
+    <div class="grid">
+      <label>Мощность, кВт<input id="wc_q" type="number" value="20" min="0" step="0.1" inputmode="decimal"></label>
+      <label>t воздуха вход, °C<input id="wc_tin" type="number" value="-10" inputmode="decimal"></label>
+      <label>t воздуха выход, °C<input id="wc_tout" type="number" value="20" inputmode="decimal"></label>
+      <label>t воды подача, °C<input id="wc_tws" type="number" value="90" inputmode="decimal"></label>
+      <label>t воды обратка, °C<input id="wc_twr" type="number" value="70" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="wc_res"></div></section>
+
+  <section id="t4" class="tool"><button class="back-btn">← Назад</button><h2>Зонт местного отсоса</h2><p class="hint">Расход воздуха для зонта.</p>
+    <div class="grid">
+      <label>Длина источника, мм<input id="z_a" type="number" value="1000" min="0" inputmode="numeric"></label>
+      <label>Ширина источника, мм<input id="z_b" type="number" value="700" min="0" inputmode="numeric"></label>
+      <label>Высота зонта, мм<input id="z_h" type="number" value="700" min="0" inputmode="numeric"></label>
+      <label>Вылет зонта, мм<input id="z_e" type="number" value="150" min="0" inputmode="numeric"></label>
+      <label>Расположение<select id="z_t"><option value="4">Островной</option><option value="3" selected>Пристенный</option><option value="2">Угловой</option></select></label>
+      <label>Скорость захвата<select id="z_v"><option value="0.15">0,15 м/с</option><option value="0.25" selected>0,25 м/с</option><option value="0.35">0,35 м/с</option><option value="0.5">0,5 м/с</option></select></label>
+      <label>Запас, %<input id="z_r" type="number" value="10" min="0" inputmode="numeric"></label>
+      <label>Скорость в патрубке, м/с<input id="z_s" type="number" value="7" step="0.5" min="1" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="z_res"></div></section>
+
+  <section id="t37" class="tool"><button class="back-btn">← Назад</button><h2>Металл воздуховодов</h2><p class="hint">Площадь и масса листовой стали для заказа.</p>
+    <div class="grid">
+      <label>Круглый: диаметр, мм<input id="mt_d" type="number" value="160" min="0" inputmode="numeric"></label>
+      <label>Круглый: длина, м<input id="mt_len" type="number" value="10" min="0" step="0.5" inputmode="decimal"></label>
+      <label>Прямоуг.: ширина, мм<input id="mt_w" type="number" value="400" min="0" inputmode="numeric"></label>
+      <label>Прямоуг.: высота, мм<input id="mt_h" type="number" value="200" min="0" inputmode="numeric"></label>
+      <label>Прямоуг.: длина, м<input id="mt_len2" type="number" value="10" min="0" step="0.5" inputmode="decimal"></label>
+      <label>Толщина стали, мм<select id="mt_th"><option value="0.5">0,5</option><option value="0.7" selected>0,7</option><option value="0.9">0,9</option><option value="1.0">1,0</option></select></label>
+      <label>Запас на отходы и фасонину, %<input id="mt_k" type="number" value="15" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="res" id="mt_res"></div></section>
 
   <section id="t17" class="tool"><button class="back-btn">← Назад</button><h2>Осушители</h2><p class="hint">Подбор осушителя.</p>
     <div class="grid">
@@ -412,26 +347,66 @@
     </div>
     <div class="res" id="ou_res"></div></section>
 
-  <section id="t18" class="tool"><button class="back-btn">← Назад</button><h2>Конвертер</h2><p class="hint">Пересчёт единиц.</p>
+  <section id="t1" class="tool"><button class="back-btn">← Назад</button><h2>Подбор сечения</h2><p class="hint">Подбор воздуховодов по скорости.</p>
     <div class="grid">
-      <label>Величина<select id="u_c">
-        <option value="0">Расход воздуха</option><option value="1">Мощность</option><option value="2">Давление</option><option value="3">Температура</option><option value="4">Расход воды</option><option value="5">Длина</option><option value="6">Площадь</option><option value="7">Скорость</option><option value="8">Масса</option><option value="9">Объём</option><option value="10">Теплота</option>
-      </select></label>
-      <label>Значение<input id="u_v" type="number" value="500" inputmode="decimal"></label>
-      <label>Единица<select id="u_u"></select></label>
+      <label>Расход, м³/ч<input id="d_l" type="number" value="500" min="0" inputmode="decimal"></label>
+      <label>Скорость, м/с<input id="d_v" type="number" value="5" step="0.5" min="0.1" inputmode="decimal"></label>
+      <label>Диаметр круглого, мм<input id="d_d" type="number" value="160" min="50" inputmode="numeric"></label>
+      <label>Ширина прямоуг., мм<input id="d_w" type="number" value="300" min="50" inputmode="numeric"></label>
+      <label>Высота прямоуг., мм<input id="d_h" type="number" value="150" min="50" inputmode="numeric"></label>
+      <label>Длина участка, м<input id="d_n" type="number" value="10" min="0" step="0.5" inputmode="decimal"></label>
     </div>
-    <div class="res" id="u_r"></div></section>
+    <div class="res" id="d_r"></div></section>
 
-  <section id="t19" class="tool"><button class="back-btn">← Назад</button><h2>Фото объекта</h2><p class="hint">Снимки сохраняются в памяти приложения.</p>
-    <div style="text-align:center;margin-bottom:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-      <input type="file" id="photo_input" accept="image/*" capture="environment" style="display:none">
-      <button class="tool-btn" id="btn_take_photo" type="button">📷 Сделать фото</button>
-      <input type="file" id="video_input" accept="video/*" capture="environment" style="display:none">
-      <button class="tool-btn" id="btn_take_video" type="button">🎥 Снять видео</button>
-      <button class="tool-btn sec" id="btn_share_all" type="button">📤 Поделиться всеми</button>
+  <section id="t33" class="tool"><button class="back-btn">← Назад</button><h2>Психрометрия</h2><p class="hint">Параметры влажного воздуха.</p>
+    <div class="grid">
+      <label>Температура сухого термометра, °C<input id="psi_t" type="number" value="20" step="0.1" inputmode="decimal"></label>
+      <label>Относительная влажность, %<input id="psi_rh" type="number" value="50" min="1" max="100" inputmode="numeric"></label>
+      <label>Атмосферное давление, кПа<input id="psi_p" type="number" value="101.325" step="0.1" inputmode="decimal"></label>
     </div>
-    <div id="photo_gallery" class="res" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));"></div>
-  </section>
+    <div class="res" id="psi_res"></div></section>
+
+  <section id="t36" class="tool"><button class="back-btn">← Назад</button><h2>Рекуператор</h2><p class="hint">Температуры после рекуперации и догрев. Баланс потоков принят равным.</p>
+    <div class="grid">
+      <label>Расход, м³/ч<input id="rk_l" type="number" value="1000" min="0" inputmode="decimal"></label>
+      <label>t наружная, °C<input id="rk_t1" type="number" value="-26" inputmode="decimal"></label>
+      <label>t в помещении (вытяжка), °C<input id="rk_t2" type="number" value="22" inputmode="decimal"></label>
+      <label>Влажность вытяжки, %<input id="rk_rh" type="number" value="40" min="5" max="100" inputmode="numeric"></label>
+      <label>КПД рекуператора, %<input id="rk_eff" type="number" value="60" min="0" max="95" inputmode="numeric"></label>
+      <label>t притока заданная, °C<input id="rk_ts" type="number" value="20" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="rk_res"></div></section>
+
+  <section id="t23" class="tool"><button class="back-btn">← Назад</button><h2>Рециркуляция</h2><p class="hint">Доля рециркуляции и экономия тепла.</p>
+    <div class="grid">
+      <label>Санитарная норма притока, м³/ч<input id="rc_san" type="number" value="1000" min="0" inputmode="decimal"></label>
+      <label>Общий приток, м³/ч<input id="rc_total" type="number" value="3000" min="0" inputmode="decimal"></label>
+      <label>Мощность нагрева, кВт<input id="rc_heat" type="number" value="50" min="0" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="rc_res"></div></section>
+
+  <section id="t39" class="tool"><button class="back-btn">← Назад</button><h2>Сеть и допустимые Па/м</h2><p class="hint">Давление вентилятора по сети и допустимые потери на метр.</p>
+    <div class="gh">Главная ветка</div>
+    <div class="grid">
+      <label>Длина ветки, м<input id="sn_len" type="number" value="40" min="0" step="0.5" inputmode="decimal"></label>
+      <label>Удельные потери, Па/м<input id="sn_pm" type="number" value="1" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Запас на местные, %<input id="sn_loc" type="number" value="40" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="gh">Оборудование на ветке, Па</div>
+    <div class="grid">
+      <label>Решётка / диффузор<input id="sn_g" type="number" value="30" min="0" inputmode="numeric"></label>
+      <label>Фильтр<input id="sn_f" type="number" value="100" min="0" inputmode="numeric"></label>
+      <label>Шумоглушитель<input id="sn_s" type="number" value="30" min="0" inputmode="numeric"></label>
+      <label>Калорифер / охладитель<input id="sn_h" type="number" value="40" min="0" inputmode="numeric"></label>
+      <label>Клапаны<input id="sn_v" type="number" value="20" min="0" inputmode="numeric"></label>
+      <label>Прочее<input id="sn_o" type="number" value="0" min="0" inputmode="numeric"></label>
+      <label>Запас вентилятора, %<input id="sn_res" type="number" value="10" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="gh">Допустимые потери (если вентилятор уже выбран)</div>
+    <div class="grid">
+      <label>Давление вентилятора в рабочей точке, Па<input id="sn_fan" type="number" value="200" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="res" id="sn_res_out"></div></section>
 
   <section id="t20" class="tool"><button class="back-btn">← Назад</button><h2>Увлажнители</h2><p class="hint">Подбор увлажнителя.</p>
     <div class="grid">
@@ -444,24 +419,29 @@
     </div>
     <div class="res" id="uh_res"></div></section>
 
-  <section id="t21" class="tool"><button class="back-btn">← Назад</button><h2>Тепловые завесы</h2><p class="hint">Подбор по ширине проёма.</p>
+  <section id="t13" class="tool"><button class="back-btn">← Назад</button><h2>Фильтры</h2><p class="hint">Площадь фильтрации.</p>
     <div class="grid">
-      <label>Ширина проёма, м<input id="tz_w" type="number" value="1.5" step="0.1" min="0.5" inputmode="decimal"></label>
-      <label>Высота проёма, м<input id="tz_h" type="number" value="2.2" step="0.1" min="1" inputmode="decimal"></label>
-      <label>t внутри, °C<input id="tz_tin" type="number" value="20" inputmode="decimal"></label>
-      <label>t снаружи, °C<input id="tz_tout" type="number" value="-20" inputmode="decimal"></label>
-      <label>Удельный расход, м³/(ч·м)<input id="tz_flow" type="number" value="1000" min="300" step="50" inputmode="numeric"></label>
-      <label>Температура на выходе, °C<input id="tz_out" type="number" value="45" step="5" min="30" inputmode="decimal"></label>
+      <label>Расход, м³/ч<input id="fl_l" type="number" value="1000" min="0" inputmode="decimal"></label>
+      <label>Класс<select id="fl_c"><option value="2.5">G3</option><option value="2.0">G4</option><option value="1.5">F5-F7</option><option value="1.0">F8-F9</option><option value="0.5">H11-H13</option></select></label>
+      <label>Сопротивление, Па<input id="fl_dp" type="number" value="250" min="0" inputmode="numeric"></label>
     </div>
-    <div class="res" id="tz_res"></div></section>
+    <div class="res" id="fl_res"></div></section>
 
-  <section id="t23" class="tool"><button class="back-btn">← Назад</button><h2>Рециркуляция</h2><p class="hint">Доля рециркуляции и экономия тепла.</p>
+  <section id="t12" class="tool"><button class="back-btn">← Назад</button><h2>Шумоглушители</h2><p class="hint">Требуемое затухание.</p>
     <div class="grid">
-      <label>Санитарная норма притока, м³/ч<input id="rc_san" type="number" value="1000" min="0" inputmode="decimal"></label>
-      <label>Общий приток, м³/ч<input id="rc_total" type="number" value="3000" min="0" inputmode="decimal"></label>
-      <label>Мощность нагрева, кВт<input id="rc_heat" type="number" value="50" min="0" inputmode="decimal"></label>
+      <label>Шум вентилятора, дБ(А)<input id="sl_l1" type="number" value="75" inputmode="decimal"></label>
+      <label>Требуемый шум, дБ(А)<input id="sl_l2" type="number" value="45" inputmode="decimal"></label>
+      <label>Затухание в сети, дБ<input id="sl_att" type="number" value="10" inputmode="decimal"></label>
     </div>
-    <div class="res" id="rc_res"></div></section>
+    <div class="res" id="sl_res"></div></section>
+
+  <section id="t38" class="tool"><button class="back-btn">← Назад</button><h2>Эквивалентный диаметр</h2><p class="hint">Сравнение прямоугольного сечения с круглым.</p>
+    <div class="grid">
+      <label>Ширина, мм<input id="eq_a" type="number" value="400" min="1" inputmode="numeric"></label>
+      <label>Высота, мм<input id="eq_b" type="number" value="200" min="1" inputmode="numeric"></label>
+      <label>Расход, м³/ч<input id="eq_l" type="number" value="1000" min="0" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="eq_res"></div></section>
 
   <section id="t24" class="tool"><button class="back-btn">← Назад</button><h2>Изоляция труб</h2><p class="hint">Толщина изоляции и конденсат.</p>
     <div class="grid">
@@ -472,55 +452,6 @@
       <label>Требуемое R, м²·К/Вт<input id="iz_R" type="number" value="0.7" step="0.1" min="0.1" inputmode="decimal"></label>
     </div>
     <div class="res" id="iz_res"></div></section>
-
-  <section id="t26" class="tool"><button class="back-btn">← Назад</button><h2>Теплопотери</h2><p class="hint">По ограждающим конструкциям.</p>
-    <div class="grid">
-      <label>Площадь стен, м²<input id="tl_sw" type="number" value="50" min="0" inputmode="decimal"></label>
-      <label>R стен, м²·К/Вт<input id="tl_rw" type="number" value="2.5" step="0.1" min="0.1" inputmode="decimal"></label>
-      <label>Площадь окон, м²<input id="tl_so" type="number" value="10" min="0" inputmode="decimal"></label>
-      <label>R окон, м²·К/Вт<input id="tl_ro" type="number" value="0.5" step="0.05" min="0.1" inputmode="decimal"></label>
-      <label>Площадь пола, м²<input id="tl_sf" type="number" value="50" min="0" inputmode="decimal"></label>
-      <label>R пола, м²·К/Вт<input id="tl_rf" type="number" value="3" step="0.1" min="0.1" inputmode="decimal"></label>
-      <label>Площадь потолка, м²<input id="tl_sc" type="number" value="50" min="0" inputmode="decimal"></label>
-      <label>R потолка, м²·К/Вт<input id="tl_rc" type="number" value="3" step="0.1" min="0.1" inputmode="decimal"></label>
-      <label>t внутри, °C<input id="tl_tin" type="number" value="20" inputmode="decimal"></label>
-      <label>t снаружи, °C<input id="tl_tout" type="number" value="-26" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="tl_res"></div></section>
-
-  <section id="t27" class="tool"><button class="back-btn">← Назад</button><h2>Резервное копирование</h2><p class="hint">Сохраните и восстановите данные.</p>
-    <div style="display:flex;flex-direction:column;gap:10px;margin-top:15px;">
-      <button class="tool-btn" id="btn_backup" type="button">💾 Скачать резервную копию</button>
-      <button class="tool-btn sec" id="btn_restore" type="button">📥 Восстановить из файла</button>
-      <input type="file" id="backup_input" accept=".json" style="display:none;">
-    </div>
-    <p class="note">Содержит: журнал, фото, паспорт, спецификацию, значения.</p>
-    <div class="res" id="bk_res"></div></section>
-
-  <section id="t31" class="tool"><button class="back-btn">← Назад</button><h2>Сброс данных</h2><p class="hint">Возврат всех полей к заводским настройкам.</p>
-    <p class="note warn">⚠️ Это действие удалит введённые размеры, расчёты, спецификацию, цены и данные объекта. <b>Журнал и фотографии останутся.</b></p>
-    <div style="margin-top:25px;text-align:center;">
-      <button class="tool-btn" id="btn_reset" type="button" style="background:var(--hot);color:white;border-color:var(--hot);padding:12px 20px;">🗑️ Сбросить все введённые данные</button>
-    </div>
-    <div class="res" id="reset_res" style="margin-top:20px;"></div>
-  </section>
-
-  <section id="t32" class="tool"><button class="back-btn">← Назад</button><h2>Водоснабжение</h2><p class="hint">Подбор диаметра трубы и расчёт потерь напора.</p>
-    <div class="grid">
-      <label>Расход воды, л/с<input id="ws_q" type="number" value="0.5" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Длина участка, м<input id="ws_len" type="number" value="10" min="0" step="0.5" inputmode="decimal"></label>
-      <label>Материал трубы<select id="ws_mat"><option value="plastic">Пластик</option><option value="steel">Сталь</option><option value="copper">Медь</option></select></label>
-      <label>Сумма КМС<input id="ws_zeta" type="number" value="3" min="0" step="0.5" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="ws_res"></div></section>
-
-  <section id="t33" class="tool"><button class="back-btn">← Назад</button><h2>Психрометрия</h2><p class="hint">Параметры влажного воздуха.</p>
-    <div class="grid">
-      <label>Температура сухого термометра, °C<input id="psi_t" type="number" value="20" step="0.1" inputmode="decimal"></label>
-      <label>Относительная влажность, %<input id="psi_rh" type="number" value="50" min="1" max="100" inputmode="numeric"></label>
-      <label>Атмосферное давление, кПа<input id="psi_p" type="number" value="101.325" step="0.1" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="psi_res"></div></section>
 
   <section id="t34" class="tool">
     <button class="back-btn">← Назад</button>
@@ -552,6 +483,129 @@
     </div>
     <p class="note">Данные справочные (средние по ASHRAE / производителям). Для точной диагностики используйте паспортную P-T диаграмму производителя. R-407C и R-404A — зеотропные смеси, значения приближённые.</p>
   </section>
+
+  <section id="t3" class="tool"><button class="back-btn">← Назад</button><h2>Нагрев воздуха</h2><p class="hint">Мощность калорифера.</p>
+    <div class="grid">
+      <label>Расход, м³/ч<input id="h_l" type="number" value="1000" min="0" inputmode="decimal"></label>
+      <label>t наружная, °C<input id="h_t1" type="number" value="-26" inputmode="decimal"></label>
+      <label>t приточная, °C<input id="h_t2" type="number" value="18" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="h_r"></div></section>
+
+  <section id="t21" class="tool"><button class="back-btn">← Назад</button><h2>Тепловые завесы</h2><p class="hint">Подбор по ширине проёма.</p>
+    <div class="grid">
+      <label>Ширина проёма, м<input id="tz_w" type="number" value="1.5" step="0.1" min="0.5" inputmode="decimal"></label>
+      <label>Высота проёма, м<input id="tz_h" type="number" value="2.2" step="0.1" min="1" inputmode="decimal"></label>
+      <label>t внутри, °C<input id="tz_tin" type="number" value="20" inputmode="decimal"></label>
+      <label>t снаружи, °C<input id="tz_tout" type="number" value="-20" inputmode="decimal"></label>
+      <label>Удельный расход, м³/(ч·м)<input id="tz_flow" type="number" value="1000" min="300" step="50" inputmode="numeric"></label>
+      <label>Температура на выходе, °C<input id="tz_out" type="number" value="45" step="5" min="30" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="tz_res"></div></section>
+
+  <section id="t26" class="tool"><button class="back-btn">← Назад</button><h2>Теплопотери</h2><p class="hint">По ограждающим конструкциям.</p>
+    <div class="grid">
+      <label>Площадь стен, м²<input id="tl_sw" type="number" value="50" min="0" inputmode="decimal"></label>
+      <label>R стен, м²·К/Вт<input id="tl_rw" type="number" value="2.5" step="0.1" min="0.1" inputmode="decimal"></label>
+      <label>Площадь окон, м²<input id="tl_so" type="number" value="10" min="0" inputmode="decimal"></label>
+      <label>R окон, м²·К/Вт<input id="tl_ro" type="number" value="0.5" step="0.05" min="0.1" inputmode="decimal"></label>
+      <label>Площадь пола, м²<input id="tl_sf" type="number" value="50" min="0" inputmode="decimal"></label>
+      <label>R пола, м²·К/Вт<input id="tl_rf" type="number" value="3" step="0.1" min="0.1" inputmode="decimal"></label>
+      <label>Площадь потолка, м²<input id="tl_sc" type="number" value="50" min="0" inputmode="decimal"></label>
+      <label>R потолка, м²·К/Вт<input id="tl_rc" type="number" value="3" step="0.1" min="0.1" inputmode="decimal"></label>
+      <label>t внутри, °C<input id="tl_tin" type="number" value="20" inputmode="decimal"></label>
+      <label>t снаружи, °C<input id="tl_tout" type="number" value="-26" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="tl_res"></div></section>
+
+  <section id="t30" class="tool"><button class="back-btn">← Назад</button><h2>Трасса кондиционера</h2><p class="hint">Проверка длины трассы и перепада высот.</p>
+    <div class="grid">
+      <label>Мощность, кВт<input id="tr_pwr" type="number" value="3.5" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Длина трассы, м<input id="tr_len" type="number" value="5" min="0" step="0.5" inputmode="decimal"></label>
+      <label>Перепад высот, м<input id="tr_h" type="number" value="0" step="0.5" inputmode="decimal"></label>
+      <label>Поворотов, шт<input id="tr_turns" type="number" value="2" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="res" id="tr_res"></div>
+    <p class="note">Ориентиры: без дозаправки 5 м (до 3,5 кВт), 7 м (5–7 кВт), 10 м (10+ кВт). Перепад: внутр. выше до 5 м, наружн. выше до 15 м. Дозаправка ~20 г/м.</p></section>
+
+  <section id="t9" class="tool"><button class="back-btn">← Назад</button><h2>Фанкойлы</h2><p class="hint">Расход воды по нагрузке, расход воздуха по типоразмеру.</p>
+    <div class="grid">
+      <label>Типоразмер<select id="fc_size">
+        <option value="2.5">2,5 кВт</option><option value="3.5">3,5 кВт</option><option value="5" selected>5 кВт</option><option value="7">7 кВт</option><option value="10">10 кВт</option><option value="14">14 кВт</option>
+      </select></label>
+      <label>Нагрузка, кВт<input id="fc_q" type="number" value="5" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Расход воздуха, м³/ч<input id="fc_airflow" type="number" value="700" min="0" step="50" inputmode="numeric"></label>
+      <label>t воды подача, °C<input id="fc_tws" type="number" value="7" step="0.5" inputmode="decimal"></label>
+      <label>t воды обратка, °C<input id="fc_twr" type="number" value="12" step="0.5" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="fc_res"></div></section>
+
+  <section id="t40" class="tool"><button class="back-btn">← Назад</button><h2>Фреоновые трубы</h2><p class="hint">Ориентировочные диаметры линий по мощности блока.</p>
+    <div class="grid">
+      <label>Мощность, кВт<input id="fr_pwr" type="number" value="3.5" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Длина трассы, м<input id="fr_len" type="number" value="5" min="0" step="0.5" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="fr_res"></div>
+    <p class="note">Диаметры типовые для бытовых и полупромышленных блоков, у разных производителей отличаются. Окончательно берите по паспорту блока.</p></section>
+
+  <section id="t2" class="tool"><button class="back-btn">← Назад</button><h2>Холод</h2><p class="hint">Прикидка теплопритоков.</p>
+    <div class="grid">
+      <label>Площадь, м²<input id="c_s" type="number" value="20" min="0" inputmode="decimal"></label>
+      <label>Высота, м<input id="c_h" type="number" value="3" step="0.1" min="0" inputmode="decimal"></label>
+      <label>Солнце<select id="c_q"><option value="30">Север / тень</option><option value="35" selected>Обычная</option><option value="40">Солнечная сторона</option></select></label>
+      <label>Людей, чел.<input id="c_n" type="number" value="2" min="0" inputmode="numeric"></label>
+      <label>Техника, Вт<input id="c_e" type="number" value="400" min="0" inputmode="numeric"></label>
+      <label>Запас, %<input id="c_r" type="number" value="10" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="res" id="c_r2"></div></section>
+
+  <section id="t10" class="tool"><button class="back-btn">← Назад</button><h2>Электрика</h2><p class="hint">Ток, автомат, кабель.</p>
+    <div class="grid">
+      <label>Мощность, кВт<input id="el_p" type="number" value="3.5" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Сеть<select id="el_ph"><option value="1">1 фаза (220 В)</option><option value="3">3 фазы (380 В)</option></select></label>
+      <label>cosφ<input id="el_cos" type="number" value="0.9" min="0.1" max="1" step="0.05" inputmode="decimal"></label>
+      <label>Материал<select id="el_mat"><option value="cu">Медь</option><option value="al">Алюминий</option></select></label>
+      <label>Длина, м<input id="el_l" type="number" value="20" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="res" id="el_res"></div></section>
+
+  <section id="t32" class="tool"><button class="back-btn">← Назад</button><h2>Водоснабжение</h2><p class="hint">Подбор диаметра трубы и расчёт потерь напора.</p>
+    <div class="grid">
+      <label>Расход воды, л/с<input id="ws_q" type="number" value="0.5" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Длина участка, м<input id="ws_len" type="number" value="10" min="0" step="0.5" inputmode="decimal"></label>
+      <label>Материал трубы<select id="ws_mat"><option value="plastic">Пластик</option><option value="steel">Сталь</option><option value="copper">Медь</option></select></label>
+      <label>Сумма КМС<input id="ws_zeta" type="number" value="3" min="0" step="0.5" inputmode="decimal"></label>
+    </div>
+    <div class="res" id="ws_res"></div></section>
+
+  <!-- РАЗДЕЛЫ КАТЕГОРИИ «СЕРВИС» (ОТСОРТИРОВАНЫ ПО АЛФАВИТУ) -->
+  <section id="t18" class="tool"><button class="back-btn">← Назад</button><h2>Конвертер</h2><p class="hint">Пересчёт единиц.</p>
+    <div class="grid">
+      <label>Величина<select id="u_c">
+        <option value="0">Расход воздуха</option><option value="1">Мощность</option><option value="2">Давление</option><option value="3">Температура</option><option value="4">Расход воды</option><option value="5">Длина</option><option value="6">Площадь</option><option value="7">Скорость</option><option value="8">Масса</option><option value="9">Объём</option><option value="10">Теплота</option>
+      </select></label>
+      <label>Значение<input id="u_v" type="number" value="500" inputmode="decimal"></label>
+      <label>Единица<select id="u_u"></select></label>
+    </div>
+    <div class="res" id="u_r"></div></section>
+
+  <section id="t27" class="tool"><button class="back-btn">← Назад</button><h2>Резервная копия</h2><p class="hint">Сохраните и восстановите данные.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:15px;">
+      <button class="tool-btn" id="btn_backup" type="button">💾 Скачать резервную копию</button>
+      <button class="tool-btn sec" id="btn_restore" type="button">📥 Восстановить из файла</button>
+      <input type="file" id="backup_input" accept=".json" style="display:none;">
+    </div>
+    <p class="note">Содержит: журнал, фото, паспорт, спецификацию, значения.</p>
+    <div class="res" id="bk_res"></div></section>
+
+  <section id="t31" class="tool"><button class="back-btn">← Назад</button><h2>Сброс данных</h2><p class="hint">Возврат всех полей к заводским настройкам.</p>
+    <p class="note warn">⚠️ Это действие удалит введённые размеры, расчёты, спецификацию, цены и данные объекта. <b>Журнал и фотографии останутся.</b></p>
+    <div style="margin-top:25px;text-align:center;">
+      <button class="tool-btn" id="btn_reset" type="button" style="background:var(--hot);color:white;border-color:var(--hot);padding:12px 20px;">🗑️ Сбросить все введённые данные</button>
+    </div>
+    <div class="res" id="reset_res" style="margin-top:20px;"></div>
+  </section>
+
   <section id="t35" class="tool"><button class="back-btn">← Назад</button><h2>Справка</h2><p class="hint">Как пользоваться приложением и откуда берутся цифры.</p>
     <details open><summary>Как работать с приложением</summary>
       <ul>
@@ -571,200 +625,24 @@
         <li>5. Приложите фото и отправьте всё через «Поделиться».</li>
       </ul>
     </details>
-    <details><summary>Вентиляция</summary>
+    <details><summary>Вентиляция и тепло/холод</summary>
       <ul>
-        <li><b>Воздухообмен:</b> берётся большее из расхода по кратности (объём × кратность) и по людям (число × норма).</li>
-        <li><b>Подбор сечения:</b> площадь = расход / 3600 / скорость, затем ближайший стандартный диаметр. Ориентиры по скорости: магистрали 5–8 м/с, ответвления 3–5, у решёток 1,5–3.</li>
-        <li><b>Аэродинамика:</b> потери на трение по формуле Альтшуля плюс местные (сумма КМС × динамическое давление).</li>
-        <li><b>Воздухораспределители:</b> скорость в живом сечении и потери = КМС × динамическое давление.</li>
-        <li><b>Зонт, бассейн, осушители, увлажнители, рециркуляция:</b> по влагосодержанию и расходам воздуха, расчёт справочный.</li>
+        <li>Все расчёты справочные и не заменяют проектную документацию.</li>
       </ul>
     </details>
-    <details><summary>Тепло и холод</summary>
-      <ul>
-        <li><b>Холод:</b> теплопритоки = площадь × высота × удельная нагрузка + 130 Вт на человека + техника, затем запас и ближайший типоразмер в BTU.</li>
-        <li><b>Нагрев:</b> Q = расход × 1,2 × 1,005 × Δt / 3600.</li>
-        <li><b>Теплопотери:</b> сумма по стенам, окнам, полу и потолку (площадь × Δt / R) плюс 15% запаса.</li>
-        <li><b>Трасса кондиционера:</b> ориентиры по длине без дозаправки, дозаправка около 20 г на метр сверх нормы.</li>
-        <li><b>Линейка кондиционерщика:</b> давление и температура насыщения хладагентов по справочным таблицам, для точной диагностики берите паспорт производителя.</li>
-      </ul>
-    </details>
-    <details><summary>Электрика и вода</summary>
-      <ul>
-        <li><b>Электрика:</b> автомат берётся с запасом 25% от тока, кабель подбирается под номинал автомата по таблице допустимых токов. Это справочно и не заменяет ПУЭ.</li>
-        <li><b>Водоснабжение:</b> диаметр подбирается так, чтобы скорость была не выше 1,5 м/с, потери считаются на трение и местные в метрах водяного столба.</li>
-      </ul>
-    </details>
-    <details><summary>Спецификация и смета</summary>
-      <ul>
-        <li>Изоляция в спецификации считается автоматически по длинам воздуховодов, площади прямоугольных и числу фасонин (0,5 м² на штуку).</li>
-        <li>В смете цены можно править прямо в таблице, они сохраняются. Монтаж считается в процентах от материалов без изоляции, оклейка отдельно в руб/м².</li>
-        <li>Смету можно скопировать, отправить или скачать файлом TXT.</li>
-      </ul>
-    </details>
-    <details><summary>Данные и резервная копия</summary>
-      <ul>
-        <li>Журнал, фото, паспорт и значения хранятся на этом устройстве, в браузере или приложении.</li>
-        <li>«Резервная копия» сохраняет всё в файл и восстанавливает из него. Делайте копию перед очисткой данных и переносом на другой телефон.</li>
-        <li>«Сброс данных» возвращает поля к значениям по умолчанию, журнал и фото остаются.</li>
-      </ul>
-    </details>
-    <details><summary>Зонт местного отсоса</summary>
-      <ul>
-        <li><b>Что вводить:</b> длину и ширину источника (плита, печь, ванна), высоту зонта над источником и вылет зонта за края источника, расположение, скорость захвата и запас.</li>
-        <li><b>Расположение:</b> островной зонт выступает на вылет со всех четырёх сторон, пристенный со стороны стены не выступает, угловой выступает только с двух открытых сторон.</li>
-        <li><b>Размер зонта:</b> длина и ширина источника плюс вылеты. Для островного это +2 вылета по каждой стороне, для пристенного +2 по длине и +1 по ширине, для углового +1 по обеим сторонам.</li>
-        <li><b>Открытый периметр:</b> сумма открытых сторон зонта. Для островного это весь периметр, для пристенного три стороны, для углового две.</li>
-        <li><b>Расход:</b> 3600 × скорость захвата × открытый периметр × высота зонта, затем плюс запас.</li>
-        <li><b>Скорость захвата:</b> чем опаснее и горячее выброс, тем она выше. Значения 0,15–0,5 м/с даны как ориентир, точную величину берите по нормам для вашего процесса.</li>
-        <li><b>Патрубок:</b> диаметр считается по заданной скорости в патрубке (7 м/с по умолчанию) и округляется вверх до стандартного. Ниже показана фактическая скорость в нём.</li>
-        <li><b>Скорость в плоскости зонта:</b> расход / площадь зонта. Если она сильно выше скорости захвата, зонт, скорее всего, мал.</li>
-      </ul>
-    </details>
-    <details><summary>Бассейн: влаговыделения и ПВУ</summary>
-      <ul>
-        <li><b>Что вводить:</b> размеры зеркала воды, температуру воды и воздуха, влажность воздуха, скорость над водой, число купающихся, наружные температуру и влажность, температуру приточного воздуха, КПД рекуператора и запас.</li>
-        <li><b>Испарение с зеркала:</b> площадь × (0,089 + 0,0782 × скорость воздуха над водой) × разница давления насыщенного пара у воды и парциального давления пара в воздухе. Чем теплее вода и суше воздух, тем больше испарение.</li>
-        <li><b>От купающихся:</b> 0,2 кг/ч на человека. Итог влаговыделений берётся с запасом.</li>
-        <li><b>Расход притока:</b> всю влагу нужно вынести воздухом. По влаговыделениям: расход = влаговыделения / (влагосодержание внутри − снаружи), деленное на плотность воздуха 1,2.</li>
-        <li><b>Помещение:</b> по площади и высоте потолка считается объём. Расход не может быть меньше объёма × минимальная кратность. Итоговый приток равен большему из двух значений. Высота потолка не влияет на испарение, она меняет только объём и кратность.</li>
-        <li><b>Вытяжка:</b> принята на 15% больше притока, чтобы в бассейне было небольшое разрежение и влага не уходила в соседние помещения.</li>
-        <li><b>Нагрев:</b> с рекуператором воздух сначала подогревается до температуры после рекуперации (наружная + разница × КПД), потом калорифер догревает до температуры притока. Без рекуператора мощность показана для сравнения.</li>
-        <li><b>Охлаждение и осушение:</b> оценка при перепаде энтальпии около 15 кДж/кг, это грубая прикидка для подбора холодильной секции.</li>
-        <li><b>Точка росы:</b> если она близка к температуре воздуха, на стёклах и холодных поверхностях будет конденсат. Приложение показывает предупреждение.</li>
-      </ul>
-    </details>
-    <details><summary>Фанкойлы</summary>
-      <ul>
-        <li><b>Типоразмер:</b> при выборе из списка нагрузка и расход воздуха подставляются автоматически (например, 5 кВт и 700 м³/ч). Значения можно изменить вручную.</li>
-        <li><b>Расход воды:</b> 0,86 × нагрузка / (обратка − подача). Показан в м³/ч и в л/с. Обратка должна быть выше подачи при холоде (например, 7/12).</li>
-        <li><b>Δt воздуха:</b> на сколько градусов фанкойл остужает или греет воздух. Значение больше 25 °C или меньше 5 °C вызывает предупреждение, и стоит свериться с паспортом модели.</li>
-      </ul>
-    </details>
-    <details><summary>Тепловые завесы</summary>
-      <ul>
-        <li><b>Расход:</b> ширина проёма × удельный расход на метр ширины (по умолчанию 1000 м³/ч на метр).</li>
-        <li><b>Температура на выходе:</b> не ниже температуры внутри + 5 °C. Мощность = расход × 1,2 × 1,005 × подогрев / 3600.</li>
-        <li><b>Скорость на срезе:</b> считается для щели шириной около 50 мм. Ниже 5 м/с струя слабая, завеса может не перекрыть проём.</li>
-        <li><b>Вода:</b> расход горячей воды при графике 90/70.</li>
-        <li><b>Предупреждения:</b> если разница с улицей больше 25 °C, а проём выше 2,5 м, нужен усиленный поток.</li>
-      </ul>
-    </details>
-    <details><summary>Осушители и увлажнители</summary>
-      <ul>
-        <li><b>Осушитель:</b> считается влага, которую нужно убрать при заданных влажностях до и после. Показаны кг/ч и литры в сутки. Рекомендация округлена вверх до 10 л/сут, берите модель с запасом.</li>
-        <li><b>Увлажнитель:</b> объём × кратность даёт расход притока, затем нужная добавка влаги до целевой влажности. Влага от людей (0,05 кг/ч на человека) вычитается, потому что люди тоже увлажняют воздух. Если результат ноль, увлажнитель не нужен.</li>
-        <li>Оба расчёта справочные: реальная нагрузка зависит от инфильтрации, материалов стен и режима работы.</li>
-      </ul>
-    </details>
-    <details><summary>Рециркуляция</summary>
-      <ul>
-        <li><b>Наружный воздух</b> равен санитарной норме притока. <b>Рециркуляция</b> это общий приток минус санитарная норма. Доля показана в процентах.</li>
-        <li><b>Экономия тепла</b> оценена как мощность нагрева × доля рециркуляции. Это упрощение: реальная экономия зависит от температур в помещении и снаружи.</li>
-        <li>Рециркуляцию нельзя применять там, где в воздухе есть вредные вещества, неприятные запахи или повышенная опасность по санитарным нормам.</li>
-      </ul>
-    </details>
-    <details><summary>Изоляция труб</summary>
-      <ul>
-        <li><b>Толщина:</b> считается для цилиндрической трубы по формуле δ = (d/2) × (e^(2π × λ × R) − 1). Для сравнения показана толщина плоской стенки λ × R. У цилиндра при тех же λ и R толщина получается больше.</li>
-        <li><b>Ограничение:</b> результат не больше 500 мм. Если упёрлись в предел, требуемое R слишком велико.</li>
-        <li><b>t поверхности и точка росы:</b> поверхность оценивается упрощённо. Если она ниже точки росы (считается при влажности 70% в помещении), возможна конденсация, нужна пароизоляция или большая толщина.</li>
-      </ul>
-    </details>
-    <details><summary>Шумоглушители и фильтры</summary>
-      <ul>
-        <li><b>Шумоглушитель:</b> требуемое затухание = шум вентилятора − допустимый шум − естественное затухание в сети. Положительное значение показывает, сколько дБ должен погасить глушитель.</li>
-        <li><b>Фильтры:</b> площадь = расход / 3600 / скорость, где скорость зависит от класса (G3 2,5 м/с, G4 2,0, F5–F7 1,5, F8–F9 1,0, H11–H13 0,5). Чем тоньше фильтр, тем больше площадь и ниже скорость.</li>
-      </ul>
-    </details>
-    <details><summary>Водяные калориферы</summary>
-      <ul>
-        <li><b>Расход воды:</b> 0,86 × мощность / (подача − обратка). Показан в м³/ч.</li>
-        <li><b>Расход воздуха:</b> мощность × 3600 / (1,2 × 1,005 × подогрев воздуха). График по умолчанию 90/70, подогрев воздуха от −10 до +20 °C.</li>
-      </ul>
-    </details>
-    <details><summary>Психрометрия</summary>
-      <ul>
-        <li>По температуре, относительной влажности и давлению считаются: точка росы, влагосодержание, энтальпия, парциальное давление пара и плотность влажного воздуха.</li>
-        <li>Влагосодержание и точка росы нужны для бассейна, осушителей, увлажнителей и изоляции труб. Эти разделы используют ту же методику.</li>
-      </ul>
-    </details>
-    <details><summary>Линейка кондиционерщика</summary>
-      <ul>
-        <li>Показывает связь давления и температуры насыщения хладагента. Режим «Давление → Температура» нужен, чтобы по манометру узнать температуру кипения или конденсации.</li>
-        <li>Давление вводится избыточное (по манометру). В таблице ниже показано и абсолютное давление, и в МПа, и в psi.</li>
-        <li>У смесей (R-407C, R-404A) значения приближённые. Для точной диагностики берите таблицу производителя.</li>
-      </ul>
-    </details>
-    <details><summary>Паспорт объекта</summary>
-      <ul>
-        <li>Свободная мощность = выделенная − занятая. Её удобно сверять с мощностью оборудования, которое вы планируете поставить.</li>
-        <li>Данные паспорта попадают в шапку спецификации и сметы (объект, помещение, назначение и площадь).</li>
-      </ul>
-    </details>
-    <p class="note">Все расчёты справочные и не заменяют проектную документацию.</p>
   </section>
-  <section id="t36" class="tool"><button class="back-btn">← Назад</button><h2>Рекуператор</h2><p class="hint">Температуры после рекуперации и догрев. Баланс потоков принят равным.</p>
-    <div class="grid">
-      <label>Расход, м³/ч<input id="rk_l" type="number" value="1000" min="0" inputmode="decimal"></label>
-      <label>t наружная, °C<input id="rk_t1" type="number" value="-26" inputmode="decimal"></label>
-      <label>t в помещении (вытяжка), °C<input id="rk_t2" type="number" value="22" inputmode="decimal"></label>
-      <label>Влажность вытяжки, %<input id="rk_rh" type="number" value="40" min="5" max="100" inputmode="numeric"></label>
-      <label>КПД рекуператора, %<input id="rk_eff" type="number" value="60" min="0" max="95" inputmode="numeric"></label>
-      <label>t притока заданная, °C<input id="rk_ts" type="number" value="20" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="rk_res"></div></section>
 
-  <section id="t37" class="tool"><button class="back-btn">← Назад</button><h2>Металл воздуховодов</h2><p class="hint">Площадь и масса листовой стали для заказа.</p>
-    <div class="grid">
-      <label>Круглый: диаметр, мм<input id="mt_d" type="number" value="160" min="0" inputmode="numeric"></label>
-      <label>Круглый: длина, м<input id="mt_len" type="number" value="10" min="0" step="0.5" inputmode="decimal"></label>
-      <label>Прямоуг.: ширина, мм<input id="mt_w" type="number" value="400" min="0" inputmode="numeric"></label>
-      <label>Прямоуг.: высота, мм<input id="mt_h" type="number" value="200" min="0" inputmode="numeric"></label>
-      <label>Прямоуг.: длина, м<input id="mt_len2" type="number" value="10" min="0" step="0.5" inputmode="decimal"></label>
-      <label>Толщина стали, мм<select id="mt_th"><option value="0.5">0,5</option><option value="0.7" selected>0,7</option><option value="0.9">0,9</option><option value="1.0">1,0</option></select></label>
-      <label>Запас на отходы и фасонину, %<input id="mt_k" type="number" value="15" min="0" inputmode="numeric"></label>
+  <section id="t19" class="tool"><button class="back-btn">← Назад</button><h2>Фото объекта</h2><p class="hint">Снимки сохраняются в памяти приложения.</p>
+    <div style="text-align:center;margin-bottom:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <input type="file" id="photo_input" accept="image/*" capture="environment" style="display:none">
+      <button class="tool-btn" id="btn_take_photo" type="button">📷 Сделать фото</button>
+      <input type="file" id="video_input" accept="video/*" capture="environment" style="display:none">
+      <button class="tool-btn" id="btn_take_video" type="button">🎥 Снять видео</button>
+      <button class="tool-btn sec" id="btn_share_all" type="button">📤 Поделиться всеми</button>
     </div>
-    <div class="res" id="mt_res"></div></section>
+    <div id="photo_gallery" class="res" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));"></div>
+  </section>
 
-  <section id="t38" class="tool"><button class="back-btn">← Назад</button><h2>Эквивалентный диаметр</h2><p class="hint">Сравнение прямоугольного сечения с круглым.</p>
-    <div class="grid">
-      <label>Ширина, мм<input id="eq_a" type="number" value="400" min="1" inputmode="numeric"></label>
-      <label>Высота, мм<input id="eq_b" type="number" value="200" min="1" inputmode="numeric"></label>
-      <label>Расход, м³/ч<input id="eq_l" type="number" value="1000" min="0" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="eq_res"></div></section>
-
-  <section id="t39" class="tool"><button class="back-btn">← Назад</button><h2>Сеть и допустимые Па/м</h2><p class="hint">Давление вентилятора по сети и допустимые потери на метр.</p>
-    <div class="gh">Главная ветка</div>
-    <div class="grid">
-      <label>Длина ветки, м<input id="sn_len" type="number" value="40" min="0" step="0.5" inputmode="decimal"></label>
-      <label>Удельные потери, Па/м<input id="sn_pm" type="number" value="1" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Запас на местные, %<input id="sn_loc" type="number" value="40" min="0" inputmode="numeric"></label>
-    </div>
-    <div class="gh">Оборудование на ветке, Па</div>
-    <div class="grid">
-      <label>Решётка / диффузор<input id="sn_g" type="number" value="30" min="0" inputmode="numeric"></label>
-      <label>Фильтр<input id="sn_f" type="number" value="100" min="0" inputmode="numeric"></label>
-      <label>Шумоглушитель<input id="sn_s" type="number" value="30" min="0" inputmode="numeric"></label>
-      <label>Калорифер / охладитель<input id="sn_h" type="number" value="40" min="0" inputmode="numeric"></label>
-      <label>Клапаны<input id="sn_v" type="number" value="20" min="0" inputmode="numeric"></label>
-      <label>Прочее<input id="sn_o" type="number" value="0" min="0" inputmode="numeric"></label>
-      <label>Запас вентилятора, %<input id="sn_res" type="number" value="10" min="0" inputmode="numeric"></label>
-    </div>
-    <div class="gh">Допустимые потери (если вентилятор уже выбран)</div>
-    <div class="grid">
-      <label>Давление вентилятора в рабочей точке, Па<input id="sn_fan" type="number" value="200" min="0" inputmode="numeric"></label>
-    </div>
-    <div class="res" id="sn_res_out"></div></section>
-
-  <section id="t40" class="tool"><button class="back-btn">← Назад</button><h2>Фреоновые трубы</h2><p class="hint">Ориентировочные диаметры линий по мощности блока.</p>
-    <div class="grid">
-      <label>Мощность, кВт<input id="fr_pwr" type="number" value="3.5" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Длина трассы, м<input id="fr_len" type="number" value="5" min="0" step="0.5" inputmode="decimal"></label>
-    </div>
-    <div class="res" id="fr_res"></div>
-    <p class="note">Диаметры типовые для бытовых и полупромышленных блоков, у разных производителей отличаются. Окончательно берите по паспорту блока.</p></section>
   <footer style="text-align:center;">Расчёты справочные и не заменяют проектную документацию.</footer>
 </div>
 
@@ -799,6 +677,51 @@
 
   const val = id => { const el = $(id); return el ? num(el.value) : 0; };
   const uuid = () => (window.crypto && typeof crypto.randomUUID === 'function') ? crypto.randomUUID() : ('id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,10));
+
+  /* Сохранение текстовых файлов (исправлена отсутствующая функция saveTextFile) */
+  async function saveTextFile(filename, content, mimeType = 'text/plain;charset=utf-8') {
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === 'function') {
+      try { window.AndroidBridge.saveFile(filename, content, mimeType); return true; } catch (e) {}
+    }
+    try {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* Включение цифровой клавиатуры при вводе только цифр */
+  function enableNumericKeypadOnDigits(el) {
+    if (!el || el.type === 'file' || el.tagName === 'SELECT') return;
+    if (el.tagName === 'INPUT' && el.type === 'number') {
+      if (!el.getAttribute('inputmode')) {
+        el.setAttribute('inputmode', el.step && el.step !== '1' ? 'decimal' : 'numeric');
+      }
+      return;
+    }
+    const raw = String(el.value || '').trim();
+    if (/^[+-]?[\d.,\s]+$/.test(raw)) {
+      el.setAttribute('inputmode', /[.,]/.test(raw) ? 'decimal' : 'numeric');
+    }
+  }
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (!el || !el.matches || !el.matches('input, textarea')) return;
+    const raw = String(el.value || '').trim();
+    if (/^[+-]?[\d.,\s]+$/.test(raw)) {
+      el.setAttribute('inputmode', /[.,]/.test(raw) ? 'decimal' : 'numeric');
+    }
+  });
+  document.querySelectorAll('input, textarea').forEach(enableNumericKeypadOnDigits);
 
   const SPEC_PRICES = {
     'Воздуховод Ø100':800,'Воздуховод Ø125':1000,'Воздуховод Ø160':1300,'Воздуховод Ø200':1700,'Воздуховод Ø250':2200,
@@ -863,14 +786,14 @@
     { id:'t26', name:'Теплопотери', cat:'heat', icon:'🏠' },
     { id:'t27', name:'Резервная копия', cat:'serv', icon:'💾' },
     { id:'t31', name:'Сброс данных', cat:'serv', icon:'🗑️' },
-        { id:'t35', name:'Справка', cat:'serv', icon:'❓' },
+    { id:'t35', name:'Справка', cat:'serv', icon:'❓' },
     { id:'t28', name:'Паспорт объекта', cat:'smeta', icon:'📋' },
     { id:'t29', name:'Спецификация', cat:'smeta', icon:'📄' },
     { id:'t16', name:'Смета', cat:'smeta', icon:'💰' },
     { id:'t30', name:'Трасса кондиционера', cat:'heat', icon:'📏' },
     { id:'t32', name:'Водоснабжение', cat:'water', icon:'🚰' },
     { id:'t33', name:'Психрометрия', cat:'vent', icon:'🌡️' },
-        { id:'t34', name:'Линейка кондиционерщика', cat:'heat', icon:'📏' },
+    { id:'t34', name:'Линейка кондиционерщика', cat:'heat', icon:'📏' },
     { id:'t36', name:'Рекуператор', cat:'vent', icon:'🔁' },
     { id:'t37', name:'Металл воздуховодов', cat:'vent', icon:'🧱' },
     { id:'t38', name:'Эквивалентный диаметр', cat:'vent', icon:'⭕' },
@@ -904,17 +827,23 @@
       const cb = document.querySelector('.nav-btn[data-view="calc"]');
       if (cb) cb.setAttribute('aria-selected','true');
       $('cat-title').textContent = 'Расчёты';
-      $('cat-list').innerHTML =
-        '<div class="cat-item" onclick="showView(\'cat\',\'vent\')"><span>💨 Вентиляция и Воздух</span><span>›</span></div>' +
-        '<div class="cat-item" onclick="showView(\'cat\',\'heat\')"><span>❄️ Тепло и Холод</span><span>›</span></div>' +
-        '<div class="cat-item" onclick="showView(\'cat\',\'elec\')"><span>⚡ Электрика</span><span>›</span></div>' +
-        '<div class="cat-item" onclick="showView(\'cat\',\'water\')"><span>🚰 Водоснабжение</span><span>›</span></div>';
+      const subCats = [
+        { id:'vent', title:'💨 Вентиляция и Воздух' },
+        { id:'heat', title:'❄️ Тепло и Холод' },
+        { id:'elec', title:'⚡ Электрика' },
+        { id:'water', title:'🚰 Водоснабжение' }
+      ].sort((a,b) => a.title.localeCompare(b.title, 'ru'));
+      $('cat-list').innerHTML = subCats
+        .map(sc => `<div class="cat-item" onclick="showView('cat','${sc.id}')"><span>${esc(sc.title)}</span><span>›</span></div>`)
+        .join('');
       window.scrollTo({top:0,behavior:'smooth'});
       return;
     }
 
     if (viewName === 'cat') {
-      const items = tools.filter(t => t.cat === catId);
+      const items = tools
+        .filter(t => t.cat === catId)
+        .sort((a,b) => a.name.localeCompare(b.name, 'ru'));
       if (items.length === 1) { openTool(items[0].id); return; }
       $('view-cat').classList.add('on');
       const nb = document.querySelector(`.nav-btn[data-view="${catId}"]`);
@@ -970,6 +899,7 @@
       if (el.type === 'file') return;
       const saved = pendingInputs.has(el.id) ? pendingInputs.get(el.id) : localStorage.getItem('hvac_in_' + el.id);
       if (saved !== null && saved !== undefined) el.value = saved;
+      enableNumericKeypadOnDigits(el);
     });
   }
 
@@ -1135,7 +1065,7 @@
     const Wppl = n*0.2, W = (Wisp+Wppl)*(1+r/100);
     const dIn = dFrom(t,rh), dOut = dFrom(t1,rh1);
     const dd = Math.max(dIn-dOut, 0.1);
-        const room = Math.max(val('b_room'),0), hc = Math.max(val('b_hc'),0), kmin = Math.max(val('b_kmin'),0);
+    const room = Math.max(val('b_room'),0), hc = Math.max(val('b_hc'),0), kmin = Math.max(val('b_kmin'),0);
     const Vroom = room*hc;
     const Lmoist = (W*1000/dd)/1.2;
     const Lmin = Vroom*kmin;
@@ -1148,7 +1078,7 @@
     const QheatNoRec = Lsupply*1.2*1.005*(tsup-t1)/3600;
     const Qcool = Lsupply*1.2*(60-45)/3600;
     let html = `<div class="gh">Влаговыделения и воздухообмен</div>`+
-            box('Площадь зеркала',f(A,1),'м²')+box('Объём помещения',f(Vroom,0),'м³')+
+      box('Площадь зеркала',f(A,1),'м²')+box('Объём помещения',f(Vroom,0),'м³')+
       box('Испарение с зеркала',f(Wisp,2),'кг/ч')+
       box('От купающихся',f(Wppl,2),'кг/ч')+box('Всего влаговыделений',f(W,2),'кг/ч',1)+
       box('Точка росы',f(tr,1),'°C')+
@@ -1160,7 +1090,7 @@
       box('t после рекуп.',f(tAfterRec,1),'°C')+box('Охлаждение/осушение (Δh≈15 кДж/кг)',f(Qcool,1),'кВт');
     if (tr > t-1) html += `<p class="note warn">Точка росы ${f(tr,1)} °C близка к температуре воздуха.</p>`;
     if (dd < 0.5) html += `<p class="note warn">Влагосодержание снаружи почти равно внутреннему.</p>`;
-        if (room > 0 && room < A) html += `<p class="note warn">Площадь помещения меньше площади зеркала воды.</p>`;
+    if (room > 0 && room < A) html += `<p class="note warn">Площадь помещения меньше площади зеркала воды.</p>`;
     if (Lmin > Lmoist) html += `<p class="note">Расход определяется минимальной кратностью, а не влаговыделениями.</p>`;
     $('b_res').innerHTML = html;
   }
@@ -1304,7 +1234,7 @@
     [['Вт',1],['кВт',1000],['BTU/ч',0.293071],['ккал/ч',1.163],['ton (TR)',3516.85],['л.с.',735.5]],
     [['Па',1],['кПа',1000],['МПа',1e6],['мм вод. ст.',9.80665],['бар',100000],['inH₂O',249.089],['атм',101325],['кгс/см²',98066.5]],
     [['°C',1],['°F',1],['K',1]],
-    [['м³/ч',1],['л/с',3.6],['л/мин',60],['GPM',0.2271247],['м³/с',0.000277778]],
+    [['м³/ч',1],['л/с',3.6],['л/мин',60],['GPM',0.2271247],['м³/с',3600]],
     [['мм',1],['см',10],['м',1000],['дюйм',25.4],['фут',304.8]],
     [['см²',1],['мм²',0.01],['м²',10000],['дюйм²',6.4516],['фут²',929.0304]],
     [['м/с',1],['км/ч',0.277778],['фут/мин',0.00508],['фут/с',0.3048]],
@@ -1605,11 +1535,11 @@
   $('sm_share').addEventListener('click', async () => {
     if (!await shareText(getSmetaText(), 'Смета')) alert('Не удалось поделиться');
   });
-    $('sm_download').addEventListener('click', async () => {
+  $('sm_download').addEventListener('click', async () => {
     ensureRestored();
     const safe = (($('po_name').value || 'smeta').trim() || 'smeta').replace(/[^\wа-яА-Я\-]+/gi,'_');
     const name = 'smeta-' + safe + '-' + new Date().toISOString().slice(0,10) + '.txt';
-    await saveTextFile(name, getSmetaText(), 'text/plain');
+    await saveTextFile(name, getSmetaText(), 'text/plain;charset=utf-8');
   });
 
   function calcTR() {
@@ -1744,7 +1674,8 @@
       box('Медь: жидкость',f(len,1),'м')+box('Медь: газ',f(len,1),'м')+
       box('Макс. длина без дозаправки',std,'м')+box('Дозаправка',refill > 0 ? f(refill,0)+' г' : 'не требуется','');
   }
-  /* ===== Линейка кондиционерщика ===== */
+
+  /* Линейка кондиционерщика */
   const BAR_TO_PSI = 14.5038;
   const ATM_BAR = 1.01325;
   const REFRIGERANTS = {
@@ -1852,7 +1783,7 @@
   }
   (function bindPT(){
     const ref = $('pt_ref'), mode = $('pt_mode'), p = $('pt_p'), t = $('pt_t');
-    if (!ref || !mode || !p || !t) { console.warn('[PT] Секция #t34 не найдена'); return; }
+    if (!ref || !mode || !p || !t) return;
     ref.addEventListener('change', calcPT);
     mode.addEventListener('change', updatePtMode);
     p.addEventListener('input', calcPT);
@@ -1881,7 +1812,7 @@
     if (key.indexOf('hvac_price_') === 0) return /^\d+(\.\d+)?$/.test(value) || value === '';
     return true;
   }
-    $('btn_backup').addEventListener('click', async () => {
+  $('btn_backup').addEventListener('click', async () => {
     const data = { version:1, exportedAt: new Date().toISOString() };
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
@@ -1963,7 +1894,7 @@
     const file = e.target.files[0];
     if (!file) return;
     e.target.value = '';
-        if (window.AndroidBridge && typeof window.AndroidBridge.videoSaved === 'function') { window.AndroidBridge.videoSaved(); return; }
+    if (window.AndroidBridge && typeof window.AndroidBridge.videoSaved === 'function') { window.AndroidBridge.videoSaved(); return; }
     if (window.AndroidBridge && typeof window.AndroidBridge.shareFileBlob === 'function') {
       try {
         const reader = new FileReader();
@@ -2150,7 +2081,7 @@
     t16:['ИТОГО','руб.'],t17:['Удалить влагу','кг/ч'],t20:['Требуется добавить','кг/ч'],
     t21:['Мощность нагрева','кВт'],t23:['Экономия тепла','кВт'],t24:['Толщина','мм'],
     t26:['Всего с запасом','кВт'],t30:['Дозаправка фреона','г'],t32:['Суммарные потери','м.вод.ст.'],
-        t33:['Точка росы','°C'],t34:['T насыщения','°C'],
+    t33:['Точка росы','°C'],t34:['T насыщения','°C'],
     t36:['Мощность рекуперации','кВт'],t37:['Масса стали','кг'],t39:['Требуемое давление вентилятора','Па']
   };
   document.querySelectorAll('section.tool').forEach(s => {
@@ -2204,17 +2135,14 @@
     const subject = 'Журнал ОВиК ' + new Date().toLocaleDateString('ru-RU');
     window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
   });
-    $('lg_csv').addEventListener('click', () => {
+  $('lg_csv').addEventListener('click', async () => {
     if (!LOG.length) { say('Журнал пуст'); return; }
     const q = s => '"' + String(s == null ? '' : s).replace(/"/g,'""') + '"';
     const rows = [['№','Время','Расчёт','Пометка','Исходные данные','Результат','Значение','Ед.']]
       .concat(LOG.map((r,i) => [i+1, r.t, r.n, r.o, r.i, r.r, r.v != null ? r.v : '', r.u || '']));
     const csv = '\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
-    a.download = 'hvac-journal-' + new Date().toISOString().slice(0,10) + '.csv';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    const name = 'hvac-journal-' + new Date().toISOString().slice(0,10) + '.csv';
+    await saveTextFile(name, csv, 'text/csv;charset=utf-8');
     say('CSV сохранён');
   });
   let armed = 0, armTimer = 0;
@@ -2248,7 +2176,7 @@
     });
   }
   $('btn_reset').addEventListener('click', () => {
-    if (!confirm('Сбросить все введённые значения?\n\nЖурнал, фото, паспорт и спецификация останутся, но все поля вернутся к заводским значениям.')) return;
+    if (!confirm('Сбросить все введённые значения?\n\nЖурнал и фото останутся, но все поля вернутся к заводским значениям.')) return;
     Object.keys(DEFAULTS).forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -2313,7 +2241,7 @@
   bind(['c_s','c_h','c_q','c_n','c_e','c_r'], calcC);
   bind(['h_l','h_t1','h_t2'], calcH);
   bind(['z_a','z_b','z_h','z_e','z_t','z_v','z_r','z_s'], calcZ);
-    bind(['b_a','b_b','b_room','b_hc','b_kmin','b_tw','b_t','b_rh','b_v','b_n','b_t1','b_rh1','b_tsup','b_eff','b_r'], calcB);
+  bind(['b_a','b_b','b_room','b_hc','b_kmin','b_tw','b_t','b_rh','b_v','b_n','b_t1','b_rh1','b_tsup','b_eff','b_r'], calcB);
   bind(['e_l','e_d','e_w','e_h','e_len','e_k','e_zeta'], calcE);
   bind(['fc_q','fc_airflow','fc_tws','fc_twr'], calcFC);
   bind(['el_p','el_ph','el_cos','el_mat','el_l'], calcEL);
@@ -2341,7 +2269,7 @@
   bind(['tr_pwr','tr_len','tr_h','tr_turns'], calcTR);
   bind(['ws_q','ws_len','ws_mat','ws_zeta'], calcWS);
   bind(['psi_t','psi_rh','psi_p'], calcPsi);
-    bind(['rk_l','rk_t1','rk_t2','rk_rh','rk_eff','rk_ts'], calcRK);
+  bind(['rk_l','rk_t1','rk_t2','rk_rh','rk_eff','rk_ts'], calcRK);
   bind(['mt_d','mt_len','mt_w','mt_h','mt_len2','mt_th','mt_k'], calcMT);
   bind(['eq_a','eq_b','eq_l'], calcEQ);
   bind(['sn_len','sn_pm','sn_loc','sn_g','sn_f','sn_s','sn_h','sn_v','sn_o','sn_res','sn_fan'], calcSN);
@@ -2356,7 +2284,7 @@
   document.querySelectorAll('section.tool').forEach(restoreInputsForSection);
   calcA(); calcD(); calcC(); calcH(); calcZ(); calcB(); toggleShapeE(); calcFC();
   calcEL(); calcVD(); calcSL(); calcFL(); calcWC(); calcOU(); calcUH(); calcTZ();
-    calcRC(); calcIZ(); calcTL(); calcPO(); calcSP(); calcTR(); calcWS(); calcPsi();
+  calcRC(); calcIZ(); calcTL(); calcPO(); calcSP(); calcTR(); calcWS(); calcPsi();
   calcRK(); calcMT(); calcEQ(); calcSN(); calcFR();
   fillU();
   try { updatePtMode(); } catch (e) {}
